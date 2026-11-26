@@ -68,14 +68,6 @@ section+section{border-top:1px solid var(--hair)}
 .entry .stack{color:var(--soft);font-size:15px;margin-top:4px}
 .entry .go{font-weight:500}
 
-/* build sequence: a real sequence, drawn as a route */
-.route{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:n}
-.route li{counter-increment:n;position:relative;padding:44px 20px 0 0}
-.route li::before{content:counter(n);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--route);background:var(--bg);color:var(--route);font-weight:700;font-size:14px;display:grid;place-items:center;z-index:1}
-.route li::after{content:"";position:absolute;top:14px;left:30px;right:0;border-top:2px dashed var(--route)}
-.route li:last-child::after{display:none}
-.route h3{font-size:19px;margin-bottom:6px}
-.route p{color:var(--soft);font-size:15.5px;margin:0}
 
 footer{background:var(--ink);color:var(--bg);padding-block:clamp(48px,7vw,96px)}
 footer h2{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.04em}
@@ -84,8 +76,6 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 
 @media(max-width:860px){
 .row{grid-template-columns:minmax(0,1fr)}
-.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}
-.route li:nth-child(2)::after{display:none}
 }
 @media(max-width:780px){
 .hero{height:auto;display:flex;flex-direction:column}
@@ -97,11 +87,6 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 }
 @media(max-width:600px){
 .cols,.entry{grid-template-columns:minmax(0,1fr)}
-.route{grid-template-columns:minmax(0,1fr)}
-.route li{padding:0 0 0 46px}
-.route li::after{top:30px;left:14px;right:auto;bottom:-28px;border-top:0;border-left:2px dashed var(--route)}
-.route li:nth-child(2)::after{display:block}
-.route li:last-child::after{display:none}
 .facts{grid-template-columns:minmax(0,1fr)}
 .facts dt{border-bottom:0;padding-bottom:0}
 }
@@ -111,7 +96,7 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 <header class="hero" id="top">
 <div class="top"><div class="in">
 <b>Grant</b>
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#how">How I build</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 </div></div>
 <div class="name"><div class="in">
 <h1>Grant</h1>
@@ -145,7 +130,7 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 <section id="projects"><div class="in row">
 <h2>Projects</h2>
 <div>
-<p class="big">Apps I design and build myself, with teams of AI agents doing the volume work and me reviewing what they produce.</p>
+<p class="big">Apps I design and build in my own time.</p>
 <div class="proj">
 <article class="entry" id="p-jobapplier">
 <div><h3>JobApplier</h3><span class="state">Built</span></div>
@@ -166,18 +151,6 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 </div>
 </div></section>
 
-<section id="how"><div class="in row">
-<h2>How I build</h2>
-<div>
-<p class="big">Agents do the volume, a person stays responsible for quality.</p>
-<ol class="route">
-<li><h3>Orchestrate</h3><p>Claude Code leads, planning the work and handing tasks to sub-agents.</p></li>
-<li><h3>Delegate</h3><p>Token-heavy jobs go to Gemini agents through Google AI Studio to keep costs down.</p></li>
-<li><h3>Check</h3><p>A second model reviews the output and catches errors early.</p></li>
-<li><h3>Approve</h3><p>Everything lands in Notion for human review before it ships.</p></li>
-</ol>
-</div>
-</div></section>
 </main>
 
 <footer id="contact"><div class="in">
