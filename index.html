@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant – Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal site, quiet and exact, one bold moment
+   IDEA a topographic survey of an embedding space: related work sits close, one surveyed route joins it
+   PICTURE full-bleed contour map, name set large in open water top-left, points labelled on the drawing
+   COLOUR paper white, deep ink, survey blue water, contour brown, one magenta route
+   TYPE Schibsted Grotesk only: 900 for the name, 700 heads, 400 text
+   LAYOUT hero map; then editorial rows on a 12-col grid with a hanging label column; no cards, no chips */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a20);--ink:light-dark(#14212b,#e8eef0);--soft:light-dark(#55656e,#9fb1b8);--water:light-dark(#d3e8ec,#14303a);--land:light-dark(#ffffff,#18343f);--contour:light-dark(#a8551b,#c98a5a);--route:light-dark(#d6127e,#ff5aa9);--rule:light-dark(#14212b,#e8eef0);--hair:light-dark(#dfe5e7,#28414b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--route)}
+a:focus-visible,.pt:focus-visible{outline:2px solid var(--route);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+p{margin:0 0 14px;max-width:62ch}
+.in{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+
+/* top bar: plain text, sits on the water */
+.top{position:absolute;top:0;left:0;right:0;z-index:3}
+.top .in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 24px;padding-block:18px}
+.top b{font-weight:700}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.top nav a{text-decoration:none;padding:10px 0;font-weight:500}
+
+/* hero */
+.hero{position:relative;background:var(--water);height:clamp(560px,88vh,820px);overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif;paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
+.name{position:absolute;z-index:2;left:0;right:0;top:clamp(84px,14vh,140px);pointer-events:none}
+.name h1{font-weight:900;font-size:clamp(72px,13vw,176px);letter-spacing:-.045em;line-height:.86;margin-left:-.04em}
+.name p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:21em;margin-top:22px;pointer-events:auto}
+.name .more{display:flex;gap:22px;flex-wrap:wrap;pointer-events:auto;font-weight:500}
+.name .more a{padding:8px 0}
+.pt{cursor:pointer}
+.pt .ring{transition:r .15s}
+.pt:hover .ring,.pt:focus .ring{r:15}
+@media(prefers-reduced-motion:reduce){.pt .ring{transition:none}}
+
+/* sections */
+section{padding-block:clamp(56px,8vw,112px)}
+section+section{border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px clamp(24px,4vw,64px)}
+.row>h2{font-size:clamp(28px,3vw,36px)}
+.big{font-size:clamp(22px,2.2vw,28px);line-height:1.35;letter-spacing:-.01em;max-width:30em;margin-bottom:28px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);border-top:2px solid var(--rule)}
+.facts dt,.facts dd{margin:0;padding:11px 0;border-bottom:1px solid var(--hair)}
+.facts dt{font-weight:500;padding-right:24px}
+.facts dd{color:var(--soft)}
+
+/* projects as ruled entries, not cards */
+.proj{border-top:2px solid var(--rule)}
+.entry{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px clamp(24px,4vw,56px);padding:28px 0 32px;border-bottom:1px solid var(--hair)}
+.entry h3{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.03em}
+.entry .state{display:block;margin-top:10px;color:var(--soft);font-size:15px}
+.entry .state::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--route);margin-right:8px;vertical-align:1px}
+.entry .stack{color:var(--soft);font-size:15px;margin-top:4px}
+.entry .go{font-weight:500}
+
+/* build sequence: a real sequence, drawn as a route */
+.route{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:n}
+.route li{counter-increment:n;position:relative;padding:44px 20px 0 0}
+.route li::before{content:counter(n);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--route);background:var(--bg);color:var(--route);font-weight:700;font-size:14px;display:grid;place-items:center;z-index:1}
+.route li::after{content:"";position:absolute;top:14px;left:30px;right:0;border-top:2px dashed var(--route)}
+.route li:last-child::after{display:none}
+.route h3{font-size:19px;margin-bottom:6px}
+.route p{color:var(--soft);font-size:15.5px;margin:0}
+
+footer{background:var(--ink);color:var(--bg);padding-block:clamp(48px,7vw,96px)}
+footer h2{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.04em}
+footer p{color:color-mix(in srgb,var(--bg) 72%,var(--ink));margin-top:16px}
+footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px;margin-top:20px}
+
+@media(max-width:860px){
+.row{grid-template-columns:minmax(0,1fr)}
+.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:28px}
+.route li:nth-child(2)::after{display:none}
+}
+@media(max-width:780px){
+.hero{height:auto;display:flex;flex-direction:column}
+.top{position:relative}
+.top b{display:none}
+.top .in{padding-block:8px 0}
+.name{position:relative;top:auto;padding-top:4px;padding-bottom:8px}
+.hero .map{position:relative;height:360px}
+}
+@media(max-width:600px){
+.cols,.entry{grid-template-columns:minmax(0,1fr)}
+.route{grid-template-columns:minmax(0,1fr)}
+.route li{padding:0 0 0 46px}
+.route li::after{top:30px;left:14px;right:auto;bottom:-28px;border-top:0;border-left:2px dashed var(--route)}
+.route li:nth-child(2)::after{display:block}
+.route li:last-child::after{display:none}
+.facts{grid-template-columns:minmax(0,1fr)}
+.facts dt{border-bottom:0;padding-bottom:0}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+<div class="top"><div class="in">
+<b>Grant</b>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#how">How I build</a><a href="#contact">Contact</a></nav>
+</div></div>
+<div class="name"><div class="in">
+<h1>Grant</h1>
+<p>Senior Data Scientist at Woolworths Group. I build recommender systems that ship, and agent-driven apps on the side.</p>
+<div class="more"><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/grant-f-722230104">LinkedIn</a><a href="https://github.com/grantfrefg">GitHub</a></div>
+</div></div>
+<div class="map"><svg id="mapsvg" role="img" aria-label="Map of Grant's work: personalisation, ML pipelines and mentoring at Woolworths, then JobApplier and a psychology app, joined by a route"></svg></div>
+</header>
+
+<main>
+<section id="work"><div class="in row">
+<h2>Work</h2>
+<div>
+<p class="big">Since 2019 I've been at WooliesX, now as a Senior Data Scientist in the Core Personalisation team.</p>
+<div class="cols">
+<div>
+<p>We build what other teams build on: shared recommender scores, engineering for personalisation, and products that shape what millions of customers see. I take models from idea to production pipelines and see them through delivery.</p>
+<p>I also mentor data scientists, have led many projects to delivery, and run technical interviews for data science hires.</p>
+</div>
+<dl class="facts">
+<dt>Focus</dt><dd>Recommender systems, end-to-end ML pipelines</dd>
+<dt>Platform</dt><dd>GCP Vertex AI, GCP BigQuery, Python</dd>
+<dt>Team</dt><dd>Core Personalisation, Woolworths Group</dd>
+<dt>Role</dt><dd>Senior Data Scientist since 2021, Data Scientist from 2019</dd>
+<dt>Also</dt><dd>Mentoring, project leadership, DS interviewing</dd>
+</dl>
+</div>
+</div>
+</div></section>
+
+<section id="projects"><div class="in row">
+<h2>Projects</h2>
+<div>
+<p class="big">Apps I design and build myself, with teams of AI agents doing the volume work and me reviewing what they produce.</p>
+<div class="proj">
+<article class="entry" id="p-jobapplier">
+<div><h3>JobApplier</h3><span class="state">Built</span></div>
+<div>
+<p>Helps job seekers find roles that suit them and prepare applications, using LLM agents to match candidates to jobs and draft tailored material.</p>
+<p class="stack">Python, LLM agents, candidate–job matching</p>
+<a class="go" href="https://github.com/grantfrefg/jobapplier">Code on GitHub</a>
+</div>
+</article>
+<article class="entry" id="p-psych">
+<div><h3>Psych app</h3><span class="state">In development</span></div>
+<div>
+<p>An app whose content is written by agents. Claude drafts stories and the scientific evidence behind them, Gemini checks them a second time, and a person approves each one in Notion before it's published.</p>
+<p class="stack">Claude Code, Gemini API, Notion. Code is private while it's in development.</p>
+</div>
+</article>
+</div>
+</div>
+</div></section>
+
+<section id="how"><div class="in row">
+<h2>How I build</h2>
+<div>
+<p class="big">Agents do the volume, a person stays responsible for quality.</p>
+<ol class="route">
+<li><h3>Orchestrate</h3><p>Claude Code leads, planning the work and handing tasks to sub-agents.</p></li>
+<li><h3>Delegate</h3><p>Token-heavy jobs go to Gemini agents through Google AI Studio to keep costs down.</p></li>
+<li><h3>Check</h3><p>A second model reviews the output and catches errors early.</p></li>
+<li><h3>Approve</h3><p>Everything lands in Notion for human review before it ships.</p></li>
+</ol>
+</div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="in">
+<h2>Say hello</h2>
+<p>Happy to talk recommender systems, ML in production, or building with agents.</p>
+<div class="more"><a href="mailto:grantfrefg@gmail.com">grantfrefg@gmail.com</a><a href="https://www.linkedin.com/in/grant-f-722230104">LinkedIn</a><a href="https://github.com/grantfrefg">GitHub</a></div>
+</div></footer>
+
+<script>
+{
+const pts=[
+{id:'work',label:'Mentoring',x:.50,y:.70,k:0},
+{id:'work',label:'Personalisation',x:.60,y:.52,k:0},
+{id:'work',label:'ML pipelines',x:.70,y:.34,k:0},
+{id:'p-jobapplier',label:'JobApplier',x:.82,y:.56,k:1},
+{id:'p-psych',label:'Psych app',x:.76,y:.80,k:1}
+];
+const s=document.getElementById('mapsvg');
+const v=n=>`var(--${n})`;
+const rnd=seed=>{let x=seed;return()=>(x=x*16807%2147483647)/2147483647};
+function ring(cx,cy,rx,ry,seed,amp){
+const R=rnd(seed),n=18,ph=[R()*6,R()*6,R()*6],a=[];
+for(let i=0;i<n;i++){const t=i/n*Math.PI*2;const w=1+amp*(Math.sin(t*2+ph[0])*.5+Math.sin(t*3+ph[1])*.3+Math.sin(t*5+ph[2])*.2);a.push([cx+Math.cos(t)*rx*w,cy+Math.sin(t)*ry*w])}
+let d=`M${(a[0][0]+a[1][0])/2},${(a[0][1]+a[1][1])/2}`;
+for(let i=1;i<=n;i++){const p=a[i%n],q=a[(i+1)%n];d+=` Q${p[0].toFixed(1)},${p[1].toFixed(1)} ${((p[0]+q[0])/2).toFixed(1)},${((p[1]+q[1])/2).toFixed(1)}`}
+return d+'Z'}
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+const phone=W<780;
+const P=pts.map(p=>({...p,X:phone?W*(.12+(p.x-.5)*2.1):W*p.x,Y:phone?H*(.12+(p.y-.3)*1.45):H*p.y}));
+const isl=phone?[[W*.36,H*.5,W*.34,H*.42,11],[W*.82,H*.62,W*.2,H*.36,23]]:[[W*.62,H*.54,W*.17,H*.32,11],[W*.81,H*.66,W*.10,H*.26,23]];
+let g='';
+isl.forEach(([cx,cy,rx,ry,sd])=>{
+g+=`<path d="${ring(cx,cy,rx,ry,sd,.22)}" fill="${v('land')}" stroke="${v('contour')}" stroke-width="1.6"/>`;
+for(let k=1;k<8;k++){const f=1-k*.115;g+=`<path d="${ring(cx+k*rx*.02,cy-k*ry*.03,rx*f,ry*f,sd+k,.22+k*.01)}" fill="none" stroke="${v('contour')}" stroke-width="${k%4===0?1.3:.7}" opacity="${k%4===0?.8:.5}"/>`}
+for(let k=1;k<4;k++){const f=1+k*.09;g+=`<path d="${ring(cx,cy,rx*f,ry*f,sd,.22)}" fill="none" stroke="${v('contour')}" stroke-width=".6" opacity="${.28-k*.07}"/>`}
+});
+const ord=[0,1,2,3,4];let d='';
+ord.forEach((i,j)=>{const p=P[i];if(!j){d=`M${p.X},${p.Y}`;return}const a=P[ord[j-1]];const mx=(a.X+p.X)/2+(p.Y-a.Y)*.25,my=(a.Y+p.Y)/2-(p.X-a.X)*.25;d+=` Q${mx},${my} ${p.X},${p.Y}`});
+g+=`<path d="${d}" fill="none" stroke="${v('route')}" stroke-width="2.5" stroke-dasharray="8 7" stroke-linecap="round"/>`;
+P.forEach((p,i)=>{
+const c=p.k?v('route'):v('contour');
+const right=p.X>W-150;const tx=right?p.X-20:p.X+20;
+g+=`<g class="pt" tabindex="0" role="link" data-i="${i}" aria-label="Go to ${p.label}">
+<circle class="ring" cx="${p.X}" cy="${p.Y}" r="12" fill="${v('land')}" stroke="${c}" stroke-width="2.5"/>
+<circle cx="${p.X}" cy="${p.Y}" r="5" fill="${c}"/>
+<text x="${tx}" y="${p.Y+5}" font-size="${phone?14:16}" font-weight="500" fill="${v('ink')}" text-anchor="${right?'end':'start'}">${p.label}</text></g>`;
+});
+s.innerHTML=g;
+s.querySelectorAll('.pt').forEach(el=>{
+const go=()=>{const t=document.getElementById(P[+el.dataset.i].id);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+el.addEventListener('click',go);
+el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
