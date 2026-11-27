@@ -67,6 +67,8 @@ section+section{border-top:1px solid var(--hair)}
 .entry .state::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--route);margin-right:8px;vertical-align:1px}
 .entry .stack{color:var(--soft);font-size:15px;margin-top:4px}
 .entry .go{font-weight:500}
+.pts{margin:0 0 14px;padding-left:20px;max-width:62ch}
+.pts li{margin-bottom:6px}
 
 
 footer{background:var(--ink);color:var(--bg);padding-block:clamp(48px,7vw,96px)}
@@ -103,7 +105,7 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 <p>Senior Data Scientist at Woolworths Group. I build recommender systems that ship, and agent-driven apps on the side.</p>
 <div class="more"><a href="#projects">Projects</a><a href="https://www.linkedin.com/in/grant-f-722230104">LinkedIn</a><a href="https://github.com/grantfrefg">GitHub</a></div>
 </div></div>
-<div class="map"><svg id="mapsvg" role="img" aria-label="Map of Grant's work: personalisation, ML pipelines and mentoring at Woolworths, then JobApplier and a psychology app, joined by a route"></svg></div>
+<div class="map"><svg id="mapsvg" role="img" aria-label="Map of Grant's work: personalisation, ML pipelines and mentoring at Woolworths, then JobApplier and Elsewise, joined by a route"></svg></div>
 </header>
 
 <main>
@@ -141,10 +143,16 @@ footer .more{display:flex;gap:24px;flex-wrap:wrap;font-weight:500;font-size:19px
 </div>
 </article>
 <article class="entry" id="p-psych">
-<div><h3>Psych app</h3><span class="state">In development</span></div>
+<div><h3>Elsewise</h3><span class="state">In development</span></div>
 <div>
-<p>An app whose content is written by agents. Claude drafts stories and the scientific evidence behind them, Gemini checks them a second time, and a person approves each one in Notion before it's published.</p>
-<p class="stack">Claude Code, Gemini API, Notion. Code is private while it's in development.</p>
+<p>One story, one human pattern, one thing to try. Elsewise is an Android app that explains everyday patterns of mind and behaviour, like thinking traps, habits and social tendencies, through short swipeable stories. Each one ends with a practice drawn from CBT, Stoic and existential philosophy, mindfulness or behavioural design.</p>
+<p>It has two halves: a daily story that names a pattern, and practices people come back to, with journals, trackers and guided exercises.</p>
+<ul class="pts">
+<li>Every claim is sourced and honest about how strong the evidence is. Myths and archetypes are labelled as interpretation, not science.</li>
+<li>Claude agents draft and edit the stories, Gemini fact-checks them against web sources, and I approve each one in Notion before it's published.</li>
+<li>A self-reflection tool, not therapy: it points people to professional support where that's needed.</li>
+</ul>
+<p class="stack">Expo (React Native), TypeScript, Express, PostgreSQL with Prisma, Claude Code, Gemini API. Code is private while it's in development.</p>
 </div>
 </article>
 </div>
@@ -166,7 +174,7 @@ const pts=[
 {id:'work',label:'Personalisation',x:.60,y:.52,k:0},
 {id:'work',label:'ML pipelines',x:.70,y:.34,k:0},
 {id:'p-jobapplier',label:'JobApplier',x:.82,y:.56,k:1},
-{id:'p-psych',label:'Psych app',x:.76,y:.80,k:1}
+{id:'p-psych',label:'Elsewise',x:.76,y:.80,k:1}
 ];
 const s=document.getElementById('mapsvg');
 const v=n=>`var(--${n})`;
